@@ -1,0 +1,33 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+ */
+
+use Infrangible\CatalogProductOptionPromote\Block\Product\View\Options\Type\Select;
+use Magento\Framework\Escaper;
+
+/** @var Escaper $escaper */
+/** @var Select $block */
+
+$option = $block->getOption();
+$valuesHtml = $block->getValuesHtml();
+?>
+<?php if ($valuesHtml): ?>
+    <div class="item-promoted-option">
+        <?php if ($block->isCheckable()): ?>
+            <span class="item-promoted-option-title"><?= $escaper->escapeHtml($option->getTitle()) ?></span>
+        <?php else: ?>
+            <label for="<?= $escaper->escapeHtmlAttr($block->getFieldId()) ?>">
+                <?= $escaper->escapeHtml($option->getTitle()) ?>
+            </label>
+        <?php endif; ?>
+        <div>
+            <?= /* @noEscape */ $valuesHtml ?>
+        </div>
+    </div>
+<?php endif; ?>

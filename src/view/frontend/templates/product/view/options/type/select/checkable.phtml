@@ -1,0 +1,48 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+ */
+
+use Infrangible\CatalogProductOptionPromote\Block\Product\View\Options\Type\Select\Checkable;
+use Magento\Framework\Escaper;
+
+/** @var Escaper $escaper */
+/** @var Checkable $block */
+
+$option = $block->getOption();
+$isRadio = $block->isRadio();
+$type = $isRadio ? 'radio' : 'checkbox';
+$fieldName = $block->getFieldName() . ($isRadio ? '' : '[]');
+?>
+<?php if ($isRadio && !$option->getIsRequire()): ?>
+    <div class="item-promoted-option-choice">
+        <input type="radio"
+               id="<?= $escaper->escapeHtmlAttr($block->getFieldId()) ?>"
+               class="form-radio"
+               name="<?= $escaper->escapeHtmlAttr($fieldName) ?>"
+               value=""
+               checked>
+        <label for="<?= $escaper->escapeHtmlAttr($block->getFieldId()) ?>">
+            <?= $escaper->escapeHtml(__('None')) ?>
+        </label>
+    </div>
+<?php endif; ?>
+<?php foreach ($option->getValues() ?? [] as $value): ?>
+    <?php $valueId = $block->getFieldId() . '_' . $value->getOptionTypeId(); ?>
+    <div class="item-promoted-option-choice">
+        <input type="<?= /* @noEscape */ $type ?>"
+               id="<?= $escaper->escapeHtmlAttr($valueId) ?>"
+               class="form-<?= /* @noEscape */ $type ?>"
+               name="<?= $escaper->escapeHtmlAttr($fieldName) ?>"
+               value="<?= $escaper->escapeHtmlAttr($value->getOptionTypeId()) ?>">
+        <label for="<?= $escaper->escapeHtmlAttr($valueId) ?>">
+            <span><?= $escaper->escapeHtml($value->getTitle()) ?></span>
+            <?= /* @noEscape */ $block->formatPrice($value) ?>
+        </label>
+    </div>
+<?php endforeach; ?>

@@ -1,0 +1,47 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+ */
+
+use Infrangible\CatalogProductOptionPromote\Block\Product\View\Options\Type\Text;
+use Magento\Catalog\Api\Data\ProductCustomOptionInterface;
+use Magento\Framework\Escaper;
+
+/** @var Escaper $escaper */
+/** @var Text $block */
+
+$option = $block->getOption();
+$fieldId = $block->getFieldId() . '_text';
+$maxLength = (int)$option->getMaxCharacters();
+?>
+<div class="item-promoted-option">
+    <label for="<?= $escaper->escapeHtmlAttr($fieldId) ?>">
+        <span><?= $escaper->escapeHtml($option->getTitle()) ?></span>
+        <?= /* @noEscape */ $block->getFormattedPrice() ?>
+    </label>
+    <div>
+        <?php if ($option->getType() === ProductCustomOptionInterface::OPTION_TYPE_AREA): ?>
+            <textarea id="<?= $escaper->escapeHtmlAttr($fieldId) ?>"
+                      class="form-textarea"
+                      name="<?= $escaper->escapeHtmlAttr($block->getFieldName()) ?>"
+                      <?php if ($maxLength): ?>maxlength="<?= /* @noEscape */ $maxLength ?>"<?php endif; ?>
+                      rows="3"></textarea>
+        <?php else: ?>
+            <input type="text"
+                   id="<?= $escaper->escapeHtmlAttr($fieldId) ?>"
+                   class="form-input"
+                   name="<?= $escaper->escapeHtmlAttr($block->getFieldName()) ?>"
+                   <?php if ($maxLength): ?>maxlength="<?= /* @noEscape */ $maxLength ?>"<?php endif; ?>>
+        <?php endif; ?>
+        <?php if ($maxLength): ?>
+            <p class="item-promoted-option-note">
+                <?= $escaper->escapeHtml(__('Maximum %1 characters', $maxLength)) ?>
+            </p>
+        <?php endif; ?>
+    </div>
+</div>
