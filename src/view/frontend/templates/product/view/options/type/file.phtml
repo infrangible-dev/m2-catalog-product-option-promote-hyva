@@ -1,0 +1,41 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+ */
+
+use Infrangible\CatalogProductOptionPromote\Block\Product\View\Options\Type\File;
+use Magento\Framework\Escaper;
+
+/** @var Escaper $escaper */
+/** @var File $block */
+
+$option = $block->getOption();
+$fileName = $block->getFieldId() . '_file';
+$notes = array_filter([
+    'Compatible file extensions to upload' => (string)$option->getFileExtension(),
+    'Maximum image width'                  => $option->getImageSizeX() > 0 ? $option->getImageSizeX() . ' px' : '',
+    'Maximum image height'                 => $option->getImageSizeY() > 0 ? $option->getImageSizeY() . ' px' : ''
+]);
+?>
+<div class="item-promoted-option">
+    <label for="<?= $escaper->escapeHtmlAttr($fileName) ?>">
+        <span><?= $escaper->escapeHtml($option->getTitle()) ?></span>
+        <?= /* @noEscape */ $block->getFormattedPrice() ?>
+    </label>
+    <div>
+        <input type="file"
+               name="<?= $escaper->escapeHtmlAttr($fileName) ?>"
+               id="<?= $escaper->escapeHtmlAttr($fileName) ?>">
+        <input type="hidden" name="<?= $escaper->escapeHtmlAttr($fileName) ?>_action" value="save_new">
+        <?php foreach ($notes as $label => $note): ?>
+            <p class="item-promoted-option-note">
+                <?= $escaper->escapeHtml(__($label)) ?>: <?= $escaper->escapeHtml($note) ?>
+            </p>
+        <?php endforeach; ?>
+    </div>
+</div>

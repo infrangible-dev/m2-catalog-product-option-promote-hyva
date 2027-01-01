@@ -1,0 +1,33 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+ */
+
+use Infrangible\CatalogProductOptionPromote\Block\Product\View\Options\Type\Date;
+use Magento\Catalog\Api\Data\ProductCustomOptionInterface;
+use Magento\Framework\Escaper;
+
+/** @var Escaper $escaper */
+/** @var Date $block */
+
+$option = $block->getOption();
+?>
+<fieldset class="item-promoted-option">
+    <legend>
+        <span><?= $escaper->escapeHtml($option->getTitle()) ?></span>
+        <?= /* @noEscape */ $block->getFormattedPrice() ?>
+    </legend>
+    <div class="item-promoted-option-date">
+        <?php if ($option->getType() !== ProductCustomOptionInterface::OPTION_TYPE_TIME): ?>
+            <?= /* @noEscape */ $block->getDropDownsDateHtml() ?>
+        <?php endif; ?>
+        <?php if ($option->getType() !== ProductCustomOptionInterface::OPTION_TYPE_DATE): ?>
+            <?= /* @noEscape */ $block->getTimeHtml() ?>
+        <?php endif; ?>
+    </div>
+</fieldset>
